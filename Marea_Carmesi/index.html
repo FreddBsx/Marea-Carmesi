@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#381d31">
+  <meta name="description" content="Arcade táctil de supervivencia y acción sobre una marea menstrual fantástica.">
+  <meta name="application-name" content="Marea Carmesí">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Marea Carmesí">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Marea Carmesí</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#inicio" data-view="home" aria-label="Marea Carmesí, inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>Marea Carmesí</span>
+      </a>
+      <div class="header-tools">
+        <button class="icon-button install-button hidden" id="install-app" type="button" aria-label="Instalar Marea Carmesí" title="Instalar app">↓</button>
+        <button class="icon-button" id="options-open" type="button" aria-label="Opciones" title="Opciones">☼</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="view home-view" id="home-view" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="eyebrow">UN ARCADE FANTÁSTICO SOBRE LA MENSTRUACIÓN</p>
+          <h1 id="home-title">La marea sigue su curso</h1>
+          <p class="lead">Entra en la corriente, esquiva las oleadas de nudos carmesí y encuentra tu forma de combatir.</p>
+          <div class="story-note">
+            <div class="drop-mascot" aria-hidden="true"><span></span></div>
+            <div><b>Luma, guardiana de la marea</b><p>Hoy las corrientes vienen cargadas. ¿Me ayudas a despejar el camino?</p></div>
+          </div>
+          <div class="home-actions">
+            <button class="button button-primary" id="start-game" type="button"><span id="start-game-label">Entrar en la marea</span><span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" type="button" data-view="archive">Ver archivo menstrual</button>
+          </div>
+          <div class="run-summary"><span><b id="campaign-progress">1 / 9</b> avance de campaña</span><span class="summary-divider"></span><span><b id="wave-total">0</b> oleadas superadas</span><span class="summary-divider"></span><span><b id="best-total">0</b> criaturas vencidas</span></div>
+        </div>
+
+        <div class="womb-art-card" aria-label="Ilustración simbólica del flujo menstrual por un cauce uterino">
+          <div class="art-label">LA CORRIENTE CARMESÍ</div>
+          <div class="uterus-art">
+            <div class="tube tube-left"></div><div class="tube tube-right"></div>
+            <div class="chamber"></div>
+            <div class="uterine-river"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cervix"></div><div class="canal"></div>
+            <span class="art-cell cell-one"></span><span class="art-cell cell-two"></span><span class="art-cell cell-three"></span>
+            <span class="art-knot knot-one"></span><span class="art-knot knot-two"></span>
+            <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+          </div>
+          <div class="art-caption"><span class="legend-dot stream-dot"></span> Flujo y tejido endometrial <span class="legend-dot knot-dot"></span> Criaturas simbólicas</div>
+        </div>
+
+        <div class="home-bottom">
+          <article class="theme-card"><span class="theme-icon" aria-hidden="true">✦</span><div><b>Combate en ráfagas</b><p>Muévete con el dedo, mantén el pulso para atacar y esquiva las señales de peligro antes de que llegue el golpe.</p></div></article>
+          <article class="progress-card"><div class="progress-heading"><span>Archivo de la marea</span><span id="archive-count">0 de 4 hallazgos</span></div><div class="progress-track"><span id="archive-progress"></span></div><button class="text-link" type="button" data-view="archive">Ver criaturas y corriente <span aria-hidden="true">→</span></button></article>
+        </div>
+      </section>
+
+      <section class="view arena-view hidden" id="arena-view" aria-labelledby="arena-title">
+        <div class="section-heading">
+          <button class="back-link" type="button" data-view="home">← Inicio</button>
+          <p class="eyebrow">CORRIENTE MENSTRUAL</p>
+          <div class="arena-heading-row"><div><h1 id="arena-title">Cauce carmesí</h1><p class="lead">Sobrevive a la oleada, lee sus avisos y abre paso al pulso.</p></div><button class="pause-button" id="pause-game" type="button" aria-label="Pausar partida">Ⅱ <span>Pausa</span></button></div>
+        </div>
+        <div class="game-layout">
+          <div class="game-column">
+            <div class="hud">
+              <span class="hud-wave"><small>OLEADA</small><b id="current-wave">1</b><i>/ <span id="wave-total-label">9</span></i></span>
+              <span class="hud-target"><small>GRUMOS</small><b id="kill-count">0</b><i>/ <span id="kill-goal">6</span></i></span>
+              <span class="health-badge" id="health-badge" role="status" aria-label="Vida de Luma: 3 de 3"><small>VIDA</small><b id="health-count" aria-hidden="true">♥♥♥</b></span>
+              <span class="combo-badge hidden" id="combo-badge" aria-live="polite">RACHA <b id="combo-count">x2</b></span>
+            </div>
+            <div class="wave-progress" role="progressbar" aria-label="Avance de la oleada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="wave-progress-bar"></span></div>
+            <div class="boss-health hidden" id="boss-health-shell" role="progressbar" aria-label="Energía del jefe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="boss-health-bar"></span></div>
+            <div class="canvas-shell" id="canvas-shell">
+              <canvas id="game-canvas" aria-label="Juego táctil: arrastra la gota luminosa, esquiva ataques y mantén el pulso para lanzar ondas" tabindex="0"></canvas>
+              <div class="game-overlay" id="start-overlay">
+                <div class="overlay-orb" aria-hidden="true">✦</div>
+                <p class="eyebrow" id="overlay-chapter">CAPÍTULO 1, LA CORRIENTE DESPIERTA</p>
+                <h2>Abre el cauce</h2>
+                <p id="overlay-story">La corriente menstrual abre su camino. Acompaña a Luma y despeja el primer cauce.</p>
+                <p class="overlay-controls-copy">Mantén y arrastra en el cauce para moverte y disparar sin parar. También puedes mover con un dedo y sostener «Pulso» con otro; toca «Impulso» o haz una pasada rápida para esquivar.</p>
+                <button class="button button-primary" id="begin-wave" type="button">Empezar oleada</button>
+              </div>
+              <div class="game-overlay hidden" id="pause-overlay">
+                <div class="overlay-orb" aria-hidden="true">Ⅱ</div><p class="eyebrow">PAUSA</p><h2>La marea espera</h2>
+                <p>Respira, descansa o vuelve cuando quieras. La partida queda aquí.</p>
+                <button class="button button-primary" id="resume-wave" type="button">Continuar</button>
+              </div>
+              <div class="game-overlay hidden" id="gameover-overlay">
+                <div class="overlay-orb gameover-orb" aria-hidden="true">♡</div><p class="eyebrow">FIN DE LA RONDA</p><h2>La corriente te supera</h2>
+                <p id="gameover-copy">Luma puede volver a intentarlo. La campaña conserva las oleadas ya superadas.</p>
+                <button class="button button-primary" id="restart-run" type="button">Volver a intentarlo</button>
+                <button class="text-button overlay-text-button" id="exit-run" type="button">Volver al inicio</button>
+              </div>
+            </div>
+            <div class="controls-help"><span class="control-hint touch-hint">Mantén y arrastra para moverte y disparar · pasada rápida para esquivar</span></div>
+            <div class="touch-controls" aria-label="Controles táctiles">
+              <button class="control-button dash-button" id="dash-button" type="button" aria-label="Impulso evasivo, disponible">
+                <span class="dash-symbol" aria-hidden="true">✧</span><span class="dash-copy" id="dash-label">Impulso</span>
+              </button>
+              <button class="control-button pulse-button" id="fire-pulse" type="button" aria-pressed="false">Mantener pulso</button>
+            </div>
+            <p class="game-status" id="game-status" aria-live="polite">Prepárate para despejar la primera oleada.</p>
+          </div>
+          <aside class="game-aside">
+            <article class="aside-card objective-card"><p class="eyebrow">SUPERVIVENCIA</p><h2>Lee la marea</h2><p>Las líneas brillantes anuncian ataques. Mantén y arrastra sobre el cauce para moverte y disparar a la vez, o usa el botón Pulso con otro dedo.</p><div class="objective-symbols"><span>↗</span><span>≈</span><span>✦</span></div></article>
+            <article class="aside-card luma-card"><div class="tiny-drop" aria-hidden="true">✦</div><div><b>Luma</b><p>Elige una mutación al superar cada oleada. Un guardián cierra cada capítulo.</p></div></article>
+            <button class="atlas-shortcut" type="button" data-view="archive"><span>◌</span><span><b>Archivo menstrual</b><small>Conoce las partes de esta marea fantástica</small></span><span aria-hidden="true">→</span></button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view archive-view hidden" id="archive-view" aria-labelledby="archive-title">
+        <div class="section-heading"><button class="back-link" type="button" data-view="home">← Inicio</button><p class="eyebrow">UN PEQUEÑO ATLAS</p><h1 id="archive-title">Archivo menstrual</h1><p class="lead">Hallazgos de la marea que se desbloquean jugando. La historia mezcla detalles del cuerpo con criaturas de fantasía.</p></div>
+        <div class="archive-grid" id="archive-grid"></div>
+        <p class="archive-note">Las criaturas y los combates son recursos de ficción. Este juego no es una guía médica.</p>
+        <p class="archive-source"><a href="https://www.nhs.uk/conditions/periods/fertility-and-the-menstrual-cycle/" target="_blank" rel="noopener noreferrer">Más información sobre la menstruación, NHS ↗</a></p>
+      </section>
+
+      <section class="view options-view hidden" id="options-view" aria-labelledby="options-title">
+        <div class="section-heading"><button class="back-link" type="button" data-view="home">← Inicio</button><p class="eyebrow">A TU MANERA</p><h1 id="options-title">Opciones</h1><p class="lead">Ajusta la experiencia como te resulte más cómoda.</p></div>
+        <div class="options-card">
+          <label class="option-row"><span><strong>Sonidos suaves</strong><small>Notas breves al tocar y acertar</small></span><input type="checkbox" id="sound-toggle" checked><span class="toggle-ui" aria-hidden="true"></span></label>
+          <label class="option-row"><span><strong>Vibración</strong><small>Una señal breve al recibir daño y vencer guardianes</small></span><input type="checkbox" id="vibration-toggle"><span class="toggle-ui" aria-hidden="true"></span></label>
+          <label class="option-row"><span><strong>Movimiento reducido</strong><small>Menos partículas y transiciones</small></span><input type="checkbox" id="motion-toggle"><span class="toggle-ui" aria-hidden="true"></span></label>
+          <label class="option-row"><span><strong>Texto más grande</strong><small>Aumenta el tamaño de ayudas y mensajes</small></span><input type="checkbox" id="text-toggle"><span class="toggle-ui" aria-hidden="true"></span></label>
+          <div class="install-card"><div class="install-symbol" aria-hidden="true">↓</div><div><b>Instalar la app</b><p>En Android o tablet, usa «Instalar app» del navegador. En iPhone o iPad, toca Compartir y elige «Añadir a pantalla de inicio».</p></div><button class="install-text-button" id="install-help" type="button">Ayuda</button></div>
+          <div class="privacy-note"><span aria-hidden="true">♡</span><p>Se guarda el avance del juego y tus opciones en este dispositivo. No se registran ciclos ni síntomas.</p></div>
+          <button class="button button-secondary reset-save" id="reset-progress" type="button">Reiniciar el progreso</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" type="button" data-view="home"><span aria-hidden="true">◉</span><span>Marea</span></button>
+      <button class="nav-item" type="button" data-view="archive"><span aria-hidden="true">◌</span><span>Archivo</span></button>
+      <button class="nav-item" type="button" data-view="options"><span aria-hidden="true">☼</span><span>Opciones</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="wave-modal" role="dialog" aria-modal="true" aria-labelledby="wave-modal-title">
+    <div class="modal-card"><div class="modal-spark" aria-hidden="true">✦</div><p class="eyebrow" id="modal-eyebrow">OLEADA DESPEJADA</p><h2 id="wave-modal-title">La corriente se abre</h2><p id="wave-modal-copy">Oleada despejada.</p><div class="modal-actions"><button class="button button-primary" id="modal-next" type="button">Elegir mejora</button><button class="text-button" id="modal-home" type="button">Volver al inicio</button></div></div>
+  </div>
+  <div class="modal-backdrop hidden" id="upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+    <div class="upgrade-card"><p class="eyebrow" id="upgrade-eyebrow">MUTACIÓN DE PULSO</p><h2 id="upgrade-title">Elige cómo evolucionar</h2><p class="upgrade-copy">Una mejora para la siguiente oleada. La elección cambia tu forma de combatir.</p><div class="upgrade-choices" id="upgrade-choices"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="offline-pill hidden" id="offline-pill" role="status">Sin conexión, el juego sigue disponible</div>
+  <script src="app.js"></script>
+</body>
+</html>
